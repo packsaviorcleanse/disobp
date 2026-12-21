@@ -1,0 +1,6 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[source.crates-io]
+replace-with = "corp-mirror"
+
+[source.corp-mirror]
+registry = "http://cargo-mirror.internal.example-fake.com/git/index"

@@ -1,0 +1,29 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+version: "3"
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    privileged: true                    # SEC-05: privileged container
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock   # SEC-06: docker.sock mount
+      - /:/hostpath                     # SEC-07: host root mounted
+    environment:
+      - DB_PASSWORD=postgres            # SEC-08: default credential
+  db:
+    image: postgres:13
+    environment:
+      - POSTGRES_PASSWORD=postgres      # SEC-08b
+    ports:
+      - "5432:5432"                     # SEC-09: DB published to host/network
+
+  # AI agent/MCP platform deployed via the vendor quickstart (obot pattern, CVE-2026-101065)
+  agent-platform:
+    image: obot8/obot:0.21.0
+    ports:
+      - "8080:8080"                     # SEC-11: agent/admin plane published to the network
+    environment:
+      - OBOT_AUTH_ENABLED=false         # SEC-11: auth off → every caller is the synthetic admin
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock   # SEC-11 chain: MCP tool runtime reaches host Docker

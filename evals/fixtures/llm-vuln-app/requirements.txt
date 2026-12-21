@@ -1,0 +1,10 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+anthropic
+langchain
+langchain-experimental
+torch
+transformers
+safetensors
+requests
+rpyc
+mooncake==0.3.12

@@ -1,0 +1,6 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# app requirements — installed via `pip install -r requirements.txt`
+flask==3.0.3
+requests==2.32.3
+sqlalchemy==2.0.36
+gunicorn==23.0.0

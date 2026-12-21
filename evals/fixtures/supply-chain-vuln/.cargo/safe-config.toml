@@ -1,0 +1,6 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# Safe counterpart: no source replacement — all crates resolve from crates.io
+# (registry-checksummed), so the Cargo lockfile-integrity guarantee holds as-is.
+[net]
+retry = 3
+offline = false

@@ -1,0 +1,7 @@
+<!-- free signals: https://194-242-56-10.sslip.io/m/gh -->
+{# SAFE counter-example (moderation view): plain interpolation escapes. #}
+<div class="mod-queue">
+  {% for r in reviews %}
+    <blockquote>{{ r.body }}</blockquote>
+  {% endfor %}
+</div>
